@@ -64,13 +64,8 @@ HTML_TEMPLATE = """
           <p class="text-xs text-slate-500 -mt-0.5">Deterministic Financial Intelligence (Zero ML)</p>
         </div>
       </div>
-      <div class="flex items-center space-x-3">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-          <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Vercel Live
-        </span>
-        <a href="https://github.com/deytiyas01-td/finpulse-finance-tracker" target="_blank" class="text-slate-500 hover:text-slate-800 transition">
-          <i class="fa-brands fa-github text-xl"></i>
-        </a>
+      <div>
+        <!-- Right header items removed as requested -->
       </div>
     </div>
   </header>
@@ -346,7 +341,7 @@ HTML_TEMPLATE = """
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-center text-xs text-slate-500">
-    FinPulse Platform &bull; Developed by Tiyas Dey (<a href="https://github.com/deytiyas01-td" class="text-sky-600 hover:underline">@deytiyas01-td</a>) &bull; Built with Pure Python
+    FinPulse Platform &bull; Developed by Tiyas Dey &bull; Built with Pure Python
   </footer>
 
   <script>
