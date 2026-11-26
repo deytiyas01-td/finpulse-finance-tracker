@@ -7,11 +7,14 @@ from pathlib import Path
 
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.getenv("FINPULSE_DATA_DIR", BASE_DIR / "data"))
-DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-# Database
-DB_PATH = Path(os.getenv("FINPULSE_DB_PATH", DATA_DIR / "finpulse.db"))
+if os.getenv("VERCEL"):
+    DATA_DIR = Path("/tmp")
+    DB_PATH = DATA_DIR / "finpulse.db"
+else:
+    DATA_DIR = Path(os.getenv("FINPULSE_DATA_DIR", BASE_DIR / "data"))
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DB_PATH = Path(os.getenv("FINPULSE_DB_PATH", DATA_DIR / "finpulse.db"))
 
 # Application Metadata
 APP_NAME = "FinPulse — Personal Finance & Budget Analytics"
