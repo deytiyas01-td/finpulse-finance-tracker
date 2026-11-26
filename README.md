@@ -116,18 +116,20 @@ FinPulse avoids opaque machine learning models in favor of verifiable statistica
 
 ## 🌐 Live Deployment Guide
 
-FinPulse is built to be deployed on zero-cost cloud hosting platforms:
+### Deploy to Vercel (Instant 1-Click Serverless)
+FinPulse is pre-configured with `vercel.json` and `api/index.py` for direct deployment on Vercel's Python Serverless runtime:
 
-### Deploy to Hugging Face Spaces
-1. Create a new Space on Hugging Face: Choose **Streamlit** SDK.
-2. Push the repository to the space:
-   ```bash
-   git remote add space https://huggingface.co/spaces/deytiyas01/finpulse-finance-tracker.git
-   git push space main
-   ```
-3. Live URL format: `https://huggingface.co/spaces/deytiyas01/finpulse-finance-tracker`
+1. Import the repository `https://github.com/deytiyas01-td/finpulse-finance-tracker` in your [Vercel Dashboard](https://vercel.com/new).
+2. Keep the default settings (Framework Preset: **Other**, Root Directory: `./`).
+3. Click **Deploy**.
+4. Live Application URL: `https://finpulse-finance-tracker.vercel.app`
 
-### Deploy to Streamlit Community Cloud
+Or deploy via Vercel CLI:
+```bash
+vercel --prod
+```
+
+### Alternative: Deploy to Streamlit Community Cloud
 1. Push code to your GitHub repository: `https://github.com/deytiyas01-td/finpulse-finance-tracker`.
 2. Connect your GitHub account to [share.streamlit.io](https://share.streamlit.io).
 3. Select the repository, branch `main`, and main file `app.py`. Click **Deploy**.
