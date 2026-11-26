@@ -632,6 +632,10 @@ HTML_TEMPLATE = """
 """
 
 @app.route("/")
+@app.route("/api")
+@app.route("/api/")
+@app.route("/api/index")
+@app.route("/api/index.py")
 def index():
     return render_template_string(
         HTML_TEMPLATE,
@@ -639,12 +643,24 @@ def index():
         expense_categories=EXPENSE_CATEGORIES,
     )
 
+@app.errorhandler(404)
+def handle_404(e):
+    if not request.path.startswith("/api/"):
+        return render_template_string(
+            HTML_TEMPLATE,
+            income_categories=INCOME_CATEGORIES,
+            expense_categories=EXPENSE_CATEGORIES,
+        ), 200
+    return jsonify({"error": "Resource not found", "path": request.path}), 404
+
 @app.route("/api/summary", methods=["GET"])
+@app.route("/summary", methods=["GET"])
 def api_summary():
     month = request.args.get("month")
     return jsonify(service.get_financial_summary(month))
 
 @app.route("/api/transactions", methods=["GET"])
+@app.route("/transactions", methods=["GET"])
 def api_get_transactions():
     txs = service.list_transactions()
     return jsonify([
@@ -662,6 +678,7 @@ def api_get_transactions():
     ])
 
 @app.route("/api/transactions", methods=["POST"])
+@app.route("/transactions", methods=["POST"])
 def api_create_transaction():
     data = request.json or {}
     tx = Transaction(
@@ -677,16 +694,19 @@ def api_create_transaction():
     return jsonify({"success": True, "id": tx_id}), 201
 
 @app.route("/api/transactions/<int:tx_id>", methods=["DELETE"])
+@app.route("/transactions/<int:tx_id>", methods=["DELETE"])
 def api_delete_transaction(tx_id: int):
     success = service.remove_transaction(tx_id)
     return jsonify({"success": success})
 
 @app.route("/api/budgets", methods=["GET"])
+@app.route("/budgets", methods=["GET"])
 def api_get_budgets():
     month = request.args.get("month", "2026-11")
     return jsonify(service.get_budget_health(month))
 
 @app.route("/api/budgets", methods=["POST"])
+@app.route("/budgets", methods=["POST"])
 def api_set_budget():
     data = request.json or {}
     b = Budget(
@@ -698,10 +718,12 @@ def api_set_budget():
     return jsonify({"success": True, "id": b_id}), 201
 
 @app.route("/api/anomalies", methods=["GET"])
+@app.route("/anomalies", methods=["GET"])
 def api_get_anomalies():
     return jsonify(service.run_anomaly_audit())
 
 @app.route("/api/compound", methods=["POST"])
+@app.route("/compound", methods=["POST"])
 def api_calculate_compound():
     data = request.json or {}
     p = float(data.get("principal", 0.0))
@@ -711,6 +733,7 @@ def api_calculate_compound():
     return jsonify(calculate_compound_interest(p, r, y, 12, c))
 
 @app.route("/api/export/csv", methods=["GET"])
+@app.route("/export/csv", methods=["GET"])
 def api_export_csv():
     txs = service.list_transactions()
     csv_str = export_transactions_to_csv(txs)
@@ -721,6 +744,7 @@ def api_export_csv():
     )
 
 @app.route("/api/export/json", methods=["GET"])
+@app.route("/export/json", methods=["GET"])
 def api_export_json():
     txs = service.list_transactions()
     json_str = export_transactions_to_json(txs)
